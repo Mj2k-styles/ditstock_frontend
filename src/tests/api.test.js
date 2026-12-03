@@ -153,4 +153,16 @@ describe('API resources', () => {
     expect(await dashboard.topExits()).toEqual([])
     expect(client.get).toHaveBeenCalledWith('/dashboard/top-exits')
   })
+  it('transmet correctement une erreur HTTP 500', async () => {
+    const error = {
+      response: {
+        status: 500,
+        data: { message: 'Erreur interne du serveur' },
+      },
+    }
+
+    client.get.mockRejectedValue(error)
+
+    await expect(categories.list()).rejects.toBe(error)
+  })
 })

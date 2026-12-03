@@ -35,7 +35,7 @@ function Stat({ label, value, tone }) {
 
 export default function Dashboard() {
   // Si /api/dashboard/stats est indisponible, on affiche au moins le nombre de produits
-  const { data, loading, error } = useFetch(async () => {
+  const { data, loading, error, reload } = useFetch(async () => {
     let stats
     try {
       stats = await dashboard.stats()
@@ -54,7 +54,7 @@ export default function Dashboard() {
   })
 
   if (loading) return <Spinner />
-  if (error) return <Alert>{error}</Alert>
+  if (error) return <Alert onRetry={reload}>{error}</Alert>
 
   const s = data ?? {}
   const inAlert = Number(s.alerts_count ?? 0)

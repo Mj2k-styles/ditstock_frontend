@@ -9,7 +9,8 @@ export function PageHeader({ title, children }) {
   )
 }
 
-export function Alert({ children, tone = 'danger' }) {
+// onRetry (facultatif) ajoute un bouton « Réessayer », utile quand un chargement a échoué.
+export function Alert({ children, tone = 'danger', onRetry }) {
   if (!children) return null
   const tones = {
     danger: 'bg-danger-soft text-danger',
@@ -17,9 +18,17 @@ export function Alert({ children, tone = 'danger' }) {
     ok: 'bg-brand-soft text-brand-dark',
   }
   return (
-    <p role="alert" className={`mb-4 rounded px-3 py-2 text-sm ${tones[tone]}`}>
-      {children}
-    </p>
+    <div
+      role={tone === 'ok' ? 'status' : 'alert'}
+      className={`mb-4 flex flex-wrap items-center justify-between gap-2 rounded px-3 py-2 text-sm ${tones[tone]}`}
+    >
+      <span>{children}</span>
+      {onRetry && (
+        <button type="button" onClick={onRetry} className="rounded border border-current px-2 py-0.5 font-medium hover:underline">
+          Réessayer
+        </button>
+      )}
+    </div>
   )
 }
 
@@ -38,7 +47,11 @@ export function Badge({ tone = 'neutral', children }) {
 }
 
 export function Spinner({ label = 'Chargement…' }) {
-  return <p className="py-6 text-center text-sm text-muted">{label}</p>
+  return (
+    <p role="status" aria-live="polite" className="py-6 text-center text-sm text-muted">
+      {label}
+    </p>
+  )
 }
 
 export function Field({ label, htmlFor, help, children }) {

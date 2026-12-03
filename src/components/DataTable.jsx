@@ -9,7 +9,7 @@ export default function DataTable({ columns, rows, loading, empty = 'Aucun élé
         <thead className="border-b border-line bg-surface text-muted">
           <tr>
             {columns.map((c) => (
-              <th key={c.key} className={`px-4 py-2.5 font-medium ${c.className ?? ''}`}>
+              <th key={c.key} scope="col" className={`px-4 py-2.5 font-medium ${c.className ?? ''}`}>
                 {c.label}
               </th>
             ))}

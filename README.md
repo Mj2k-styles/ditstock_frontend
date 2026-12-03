@@ -32,6 +32,13 @@ tests de bout en bout Playwright ; servi en production par **Nginx**.
 
 Le menu et les routes s'adaptent au rôle (magasinier, gestionnaire, administrateur).
 
+## Accessibilité et ergonomie
+
+- **Clavier et lecteurs d'écran** : lien « Aller au contenu », fenêtres modales avec focus piégé et rendu à la fermeture
+  (Échap pour fermer), annonces de chargement et d'erreur, en-têtes de tableau et pagination balisés.
+- **Erreurs de chargement** : bouton « Réessayer » sur le tableau de bord, les alertes et les listes.
+- **Confort** : titre d'onglet selon la page, affichage du mot de passe sur demande à la connexion.
+
 ## Lancer en local
 
 Il faut l'API (dépôt `ditstock_backend` : `docker compose up` y lance l'API et sa base sur le port 5000).

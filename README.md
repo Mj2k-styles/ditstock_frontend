@@ -113,3 +113,4 @@ src/tests/       tests Vitest
 e2e/             tests Playwright
 nginx.conf       configuration Nginx (template)
 ```
+ 

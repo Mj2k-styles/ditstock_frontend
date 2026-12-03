@@ -1,3 +1,4 @@
+
 import js from '@eslint/js'
 import globals from 'globals'
 import react from 'eslint-plugin-react'
@@ -6,6 +7,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
   { ignores: ['dist', 'coverage', 'playwright-report', 'test-results'] },
+
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -30,8 +32,16 @@ export default [
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
+
   {
-    files: ['vite.config.js', 'eslint.config.js', 'playwright.config.js', 'e2e/**/*.js'],
-    languageOptions: { globals: globals.node },
+    files: [
+      '**/vite.config.js',
+      '**/eslint.config.js',
+      '**/playwright.config.js',
+      '**/e2e/**/*.js',
+    ],
+    languageOptions: {
+      globals: globals.node,
+    },
   },
 ]

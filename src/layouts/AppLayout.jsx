@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { alerts } from '../api/resources'
 import { ROLES, ROLE_LABELS } from '../utils/constants'
@@ -40,7 +40,18 @@ function useAlertCount() {
   return count
 }
 
+// Titre de l'onglet = page courante (utile avec plusieurs onglets ouverts et pour les lecteurs d'écran)
+function usePageTitle() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const current = MENU.find((m) => (m.end ? pathname === m.to : pathname.startsWith(m.to)))
+    const label = current?.label ?? (pathname === '/mon-compte' ? 'Mon compte' : null)
+    document.title = label ? `${label} · Gestion de stock` : 'Gestion de stock'
+  }, [pathname])
+}
+
 export default function AppLayout() {
+  usePageTitle()
   const { user, logout, hasRole } = useAuth()
   const [open, setOpen] = useState(false)
   const alertCount = useAlertCount()
@@ -48,6 +59,12 @@ export default function AppLayout() {
 
   return (
     <div className="min-h-screen md:flex">
+      <a
+        href="#contenu"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:shadow"
+      >
+        Aller au contenu
+      </a>
       <header className="flex items-center justify-between bg-ink px-4 py-3 text-white md:hidden">
         <span className="font-semibold">Gestion de stock</span>
         <button
@@ -100,7 +117,7 @@ export default function AppLayout() {
             Déconnexion
           </button>
         </div>
-        <main className="flex-1 p-4 md:p-6">
+        <main id="contenu" tabIndex={-1} className="flex-1 p-4 outline-none md:p-6">
           <Outlet />
         </main>
       </div>

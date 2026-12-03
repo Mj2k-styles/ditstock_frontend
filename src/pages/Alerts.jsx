@@ -10,7 +10,7 @@ import { formatNumber, stockState } from '../utils/format'
 
 export default function Alerts() {
   const [page, setPage] = useState(1)
-  const { data, loading, error } = useFetch(() => alerts.list({ page, per_page: PER_PAGE }), [page])
+  const { data, loading, error, reload } = useFetch(() => alerts.list({ page, per_page: PER_PAGE }), [page])
 
   return (
     <>
@@ -19,7 +19,7 @@ export default function Alerts() {
           Enregistrer une entrée
         </Link>
       </PageHeader>
-      <Alert>{error}</Alert>
+      <Alert onRetry={reload}>{error}</Alert>
       <DataTable
         loading={loading}
         rows={data?.items ?? []}

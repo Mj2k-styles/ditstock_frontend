@@ -12,6 +12,7 @@ export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
 
   if (user) return <Navigate to="/" replace />
@@ -55,15 +56,25 @@ export default function Login() {
           />
         </Field>
         <Field label="Mot de passe" htmlFor="password">
-          <input
-            id="password"
-            type="password"
-            required
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={inputClass}
-          />
+          <div className="flex gap-2">
+            <input
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={inputClass}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-pressed={showPassword}
+              className={`${btn.secondary} shrink-0`}
+            >
+              {showPassword ? 'Masquer' : 'Afficher'}
+            </button>
+          </div>
         </Field>
         <button type="submit" disabled={loading} className={`${btn.primary} w-full`}>
           {loading ? 'Connexion…' : 'Se connecter'}

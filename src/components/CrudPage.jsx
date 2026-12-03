@@ -95,7 +95,7 @@ export default function CrudPage({
         )}
       </PageHeader>
 
-      <Alert>{error || actionError}</Alert>
+      <Alert onRetry={error ? reload : undefined}>{error || actionError}</Alert>
       <DataTable columns={allColumns} rows={data?.items ?? []} loading={loading} />
       {data && <Pagination page={page} pages={data.pages} total={data.total} onChange={setPage} />}
 
